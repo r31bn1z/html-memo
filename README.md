@@ -63,4 +63,4 @@ pnpm wrangler r2 bucket create html-memo   # 初回のみ
 pnpm deploy
 ```
 
-本番 URL は https://memo.r31bn1z.com です（`*.workers.dev` も残しています）。どちらも Cloudflare Access 配下です。
+本番 URL は https://memo.r31bn1z.com です。`*.workers.dev` は入口を増やさないため無効にしています。Access は Worker 単位なので、このサブドメインも同じログインです。
