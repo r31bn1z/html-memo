@@ -4,34 +4,64 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>アップロード · html-memo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="top">
-      <p class="brand">html-memo</p>
-      <nav>
-        <a href="/">一覧</a>
-        <a href="/upload" aria-current="page">アップロード</a>
-      </nav>
-      <p id="who" class="who"></p>
-    </header>
+    <div class="shell">
+      <aside class="spine">
+        <a class="brand" href="/">
+          <span class="seal" aria-hidden="true">稿</span>
+          <span class="brand-text">
+            <span class="brand-name">html-memo</span>
+            <span class="brand-kana">私設の HTML 書庫</span>
+          </span>
+        </a>
+        <nav>
+          <a href="/">一覧</a>
+          <a href="/upload" aria-current="page">アップロード</a>
+        </nav>
+        <p id="who" class="who"></p>
+      </aside>
 
-    <main>
-      <h1>アップロード</h1>
-      <p class="lede">HTML を R2 に置きます。保存名は配信パスになります（例: notes/hello.html → /v/notes/hello.html）。</p>
-      <form id="form" class="panel">
-        <label>
-          ファイル
-          <input id="file" name="file" type="file" required />
-        </label>
-        <label>
-          保存名
-          <input id="key" name="key" type="text" placeholder="notes/hello.html" autocomplete="off" />
-        </label>
-        <button type="submit">アップロード</button>
-      </form>
-      <p id="status" class="status" role="status"></p>
-    </main>
+      <div class="stage">
+        <header class="page-head">
+          <p class="eyebrow">Deposit</p>
+          <h1>アップロード</h1>
+          <p class="lede">
+            HTML を書庫へ置きます。保存名が配信パスになります。
+            <span class="mono">notes/hello.html → /v/notes/hello.html</span>
+          </p>
+        </header>
+
+        <form id="form" class="deposit">
+          <label class="drop" id="drop">
+            <input id="file" name="file" type="file" required />
+            <span class="drop-mark" aria-hidden="true"></span>
+            <span class="drop-title">ファイルを置く</span>
+            <span class="drop-hint">クリック、またはドロップ</span>
+            <span id="file-name" class="drop-file"></span>
+          </label>
+
+          <label class="field">
+            <span>保存名</span>
+            <input id="key" name="key" type="text" placeholder="notes/hello.html" autocomplete="off" />
+          </label>
+
+          <button class="btn primary" type="submit">書庫に入れる</button>
+        </form>
+
+        <p id="status" class="status" role="status"></p>
+        <p id="success-link" class="success-link" hidden>
+          <a id="view-link" href="#">開いて確認する</a>
+        </p>
+      </div>
+    </div>
     <script type="module">
       import { bootUpload } from "/admin.js";
       bootUpload();

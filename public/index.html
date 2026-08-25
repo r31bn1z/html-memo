@@ -3,41 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>管理画面 · html-memo</title>
+    <title>一覧 · html-memo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="top">
-      <p class="brand">html-memo</p>
-      <nav>
-        <a href="/" aria-current="page">一覧</a>
-        <a href="/upload">アップロード</a>
-      </nav>
-      <p id="who" class="who"></p>
-    </header>
+    <div class="shell">
+      <aside class="spine">
+        <a class="brand" href="/">
+          <span class="seal" aria-hidden="true">稿</span>
+          <span class="brand-text">
+            <span class="brand-name">html-memo</span>
+            <span class="brand-kana">私設の HTML 書庫</span>
+          </span>
+        </a>
+        <nav>
+          <a href="/" aria-current="page">一覧</a>
+          <a href="/upload">アップロード</a>
+        </nav>
+        <p id="who" class="who"></p>
+      </aside>
 
-    <main>
-      <h1>管理画面</h1>
-      <p class="lede">保存した HTML の一覧です。開くと Access 配下の配信 URL に飛びます。</p>
-      <p id="status" class="status" role="status"></p>
-      <div id="empty" class="empty" hidden>
-        まだ HTML がありません。<a href="/upload">アップロード</a>するか、CLI から投入してください。
+      <div class="stage">
+        <header class="page-head">
+          <p class="eyebrow">Archive</p>
+          <h1>一覧</h1>
+          <p class="lede">保存した HTML です。開くと配信 URL に飛びます。</p>
+        </header>
+
+        <p id="status" class="status" role="status"></p>
+
+        <div id="empty" class="empty" hidden>
+          <p class="empty-title">まだ何も置いていません</p>
+          <p>ブラウザから <a href="/upload">アップロード</a>するか、CLI で投入できます。</p>
+        </div>
+
+        <div id="list" class="folio-list" hidden></div>
+        <p class="more-wrap">
+          <button id="more" class="btn ghost" type="button" hidden>さらに読み込む</button>
+        </p>
       </div>
-      <table id="table" hidden>
-        <thead>
-          <tr>
-            <th>パス</th>
-            <th>サイズ</th>
-            <th>更新</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <p>
-        <button id="more" type="button" hidden>さらに読み込む</button>
-      </p>
-    </main>
+    </div>
+
+    <dialog id="confirm" class="dialog">
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="btn ghost" type="button">やめる</button>
+        <button id="confirm-ok" class="btn danger" type="button">削除する</button>
+      </div>
+    </dialog>
+
     <script type="module">
       import { bootList } from "/admin.js";
       bootList();
