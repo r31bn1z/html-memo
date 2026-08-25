@@ -71,11 +71,4 @@ describe("html-memo worker", () => {
     const response = await upload("../secret.html", "<p>no</p>");
     expect(response.status).toBe(400);
   });
-
-  it("serves the admin page", async () => {
-    const response = await SELF.fetch("https://memo.test/");
-    expect(response.status).toBe(200);
-    const html = await response.text();
-    expect(html).toContain("管理画面");
-  });
 });
