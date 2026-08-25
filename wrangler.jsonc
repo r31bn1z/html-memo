@@ -17,4 +17,10 @@
   "observability": {
     "enabled": true,
   },
+  "routes": [
+    {
+      "pattern": "memo.r31bn1z.com",
+      "custom_domain": true,
+    },
+  ],
 }

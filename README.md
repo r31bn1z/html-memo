@@ -63,4 +63,4 @@ pnpm wrangler r2 bucket create html-memo   # 初回のみ
 pnpm deploy
 ```
 
-その後、出た `*.workers.dev` またはカスタムドメインに Access を付けてください。`workers.dev` を使う場合は、未保護のまま公開しないこと。
+本番 URL は https://memo.r31bn1z.com です（`*.workers.dev` も残しています）。どちらも Cloudflare Access 配下です。
