@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>アップロード · html-memo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="brand">html-memo</p>
+      <nav>
+        <a href="/">一覧</a>
+        <a href="/upload" aria-current="page">アップロード</a>
+      </nav>
+      <p id="who" class="who"></p>
+    </header>
+
+    <main>
+      <h1>アップロード</h1>
+      <p class="lede">HTML を R2 に置きます。保存名は配信パスになります（例: notes/hello.html → /v/notes/hello.html）。</p>
+      <form id="form" class="panel">
+        <label>
+          ファイル
+          <input id="file" name="file" type="file" required />
+        </label>
+        <label>
+          保存名
+          <input id="key" name="key" type="text" placeholder="notes/hello.html" autocomplete="off" />
+        </label>
+        <button type="submit">アップロード</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+    </main>
+    <script type="module">
+      import { bootUpload } from "/admin.js";
+      bootUpload();
+    </script>
+  </body>
+</html>
